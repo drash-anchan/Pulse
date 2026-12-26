@@ -1,0 +1,70 @@
+name: Build APK
+
+# Builds an installable Android APK of this fork.
+# Run it from the Actions tab -> "Build APK" -> "Run workflow".
+# When it finishes, download the APK from the "Artifacts" box at the bottom of the run page.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'fastlane/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # The "notes" submodule is private upstream and not needed for the build.
+      - name: Check out the public submodules
+        run: |
+          fetch() {  # dir url pinned-commit
+            if [ -z "$(ls -A "$1" 2>/dev/null)" ]; then
+              rm -rf "$1" && mkdir -p "$1" && git -C "$1" init -q
+              git -C "$1" fetch -q --depth 1 "$2" "$3" && git -C "$1" checkout -q FETCH_HEAD
+            fi
+          }
+          git submodule update --init --recursive --depth 1 metroproto opusDecoder/src/main/jni/libopus 2>/dev/null || true
+          fetch metroproto https://github.com/MetrolistGroup/metroproto.git c65557e90e90c23e62101e69bbdc98af9f6c7ce5
+          fetch opusDecoder/src/main/jni/libopus https://github.com/xiph/opus.git a8b2545eec71e0f53ecead2d583e7b6baa42684d
+          ls metroproto opusDecoder/src/main/jni/libopus | head
+
+      # Points the About page, the in-app updater and GitHub links at THIS repository.
+      - name: Point links and updater at this fork
+        run: python3 scripts/rebrand.py --repo "$GITHUB_REPOSITORY"
+
+      - name: Prepare JDK and Gradle
+        uses: ./.github/actions/prepare-ci-gradle
+        with:
+          cache-scope: build-apk
+          persist-configuration-cache: 'false'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Build debug APK
+        run: |
+          ./gradlew :androidApp:assembleDebug --no-daemon --max-workers="$(nproc)" \
+            "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC -Dfile.encoding=UTF-8"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-apk
+          path: androidApp/build/outputs/apk/**/*.apk
+          if-no-files-found: error
