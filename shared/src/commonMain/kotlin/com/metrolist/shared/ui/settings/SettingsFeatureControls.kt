@@ -667,15 +667,11 @@ internal fun AppNameSetting(
     val latestOnValueChanged by rememberUpdatedState(onValueChanged)
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
+    var showRestartDialog by remember { mutableStateOf(false) }
+    var pendingName by remember { mutableStateOf("") }
     LaunchedEffect(currentValue) {
         if (nameState.text.toString() != currentValue) {
             nameState.setTextAndPlaceCursorAtEnd(currentValue)
-        }
-    }
-    LaunchedEffect(nameState) {
-        snapshotFlow { nameState.text.toString() }.collect { text ->
-            val sanitized = text.take(30)
-            if (sanitized != latestCurrentValue) latestOnValueChanged(sanitized)
         }
     }
     Column(
@@ -692,9 +688,14 @@ internal fun AppNameSetting(
             trailingIcon = {
                 IconButton(
                     onClick = {
-                        latestOnValueChanged(nameState.text.toString().trim().take(30))
+                        val trimmed = nameState.text.toString().trim().take(30)
+                        latestOnValueChanged(trimmed)
                         focusManager.clearFocus()
                         keyboardController?.hide()
+                        if (trimmed != latestCurrentValue) {
+                            pendingName = trimmed.ifBlank { placeholder }
+                            showRestartDialog = true
+                        }
                     },
                 ) {
                     Icon(MetrolistIcons.Outlined.Check, contentDescription = null)
@@ -705,6 +706,32 @@ internal fun AppNameSetting(
             text = "Active name: ${currentValue.ifBlank { placeholder }}",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.primary,
+        )
+    }
+    if (showRestartDialog) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { showRestartDialog = false },
+            title = { Text("Restart required") },
+            text = {
+                Text(
+                    "App display name saved as \"$pendingName\". Restart the app to apply the change everywhere.",
+                )
+            },
+            confirmButton = {
+                androidx.compose.material3.TextButton(
+                    onClick = {
+                        showRestartDialog = false
+                        com.metrolist.shared.utils.restartApp()
+                    },
+                ) {
+                    Text("Restart now")
+                }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { showRestartDialog = false }) {
+                    Text("Later")
+                }
+            },
         )
     }
 }
