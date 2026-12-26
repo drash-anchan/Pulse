@@ -50,6 +50,7 @@ import com.metrolist.shared.ui.theme.orIfIllegible
 import com.metrolist.shared.ui.theme.pureBlack
 import com.metrolist.shared.ui.theme.shouldUseSystemDynamicColors
 import com.metrolist.shared.ui.theme.themeColorScheme
+import com.metrolist.shared.ui.theme.withSpotuiDarkPalette
 import com.metrolist.shared.ui.theme.withVegaLiquidGlass
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -153,9 +154,11 @@ fun MetrolistTheme(
         }
 
     val vegaLiquidGlass = Settings.shared.vegaLiquidGlass
+    val spotuiTheme = Settings.shared.spotuiTheme
     val colorScheme =
-        remember(baseColorScheme, pureBlack, darkTheme, vegaLiquidGlass) {
-            val withGlass = if (vegaLiquidGlass) baseColorScheme.withVegaLiquidGlass(darkTheme) else baseColorScheme
+        remember(baseColorScheme, pureBlack, darkTheme, vegaLiquidGlass, spotuiTheme) {
+            val withSpotui = if (spotuiTheme && darkTheme) baseColorScheme.withSpotuiDarkPalette() else baseColorScheme
+            val withGlass = if (vegaLiquidGlass) withSpotui.withVegaLiquidGlass(darkTheme) else withSpotui
             if (darkTheme && pureBlack) {
                 withGlass.pureBlack()
             } else {

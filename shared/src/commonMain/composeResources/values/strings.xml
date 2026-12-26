@@ -1010,6 +1010,10 @@
     <string name="vega_liquid_glass">Vega Liquid Glass</string>
     <!-- Translators: Supporting text for the Vega Liquid Glass switch in appearance settings. -->
     <string name="vega_liquid_glass_description">Translucent iOS 26/27-inspired glass surfaces with specular rim highlights</string>
+    <!-- Translators: Title of the appearance switch that toggles the Spotui obsidian/blue dark palette. -->
+    <string name="spotui_theme">Spotui Obsidian</string>
+    <!-- Translators: Supporting text for the Spotui Obsidian switch in appearance settings. -->
+    <string name="spotui_theme_description">Deep obsidian background (#0B0B0F) with #2A2A2A cards and #618DFF accent</string>
     <!-- Translators: Option or section label for song artwork colors in the settings. -->
     <string name="song_artwork_colors">Colors from song artwork</string>
     <!-- Translators: Supporting text beneath the song artwork colors option in the settings. -->

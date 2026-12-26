@@ -150,6 +150,12 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 description = stringResource(Res.string.vega_liquid_glass_description),
                 checked = settings.vegaLiquidGlass,
             ) { settings.vegaLiquidGlass = it }
+            switch(
+                id = "spotuiTheme",
+                title = stringResource(Res.string.spotui_theme),
+                description = stringResource(Res.string.spotui_theme_description),
+                checked = settings.spotuiTheme,
+            ) { settings.spotuiTheme = it }
             if (!settings.materialYouEnabled && !matugenActive) {
                 custom(
                     id = "themeColor",

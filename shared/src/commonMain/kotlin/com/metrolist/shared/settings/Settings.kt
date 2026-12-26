@@ -450,6 +450,7 @@ class Settings(
     var materialYouEnabled by preference(false)
     var uiEnhancements by preference(true)
     var vegaLiquidGlass by preference(false)
+    var spotuiTheme by preference(false)
     var dynamicTheme by preference(false)
     var themeMode by preference(ThemeMode.DARK)
     var autoPureBlack by preference(AutoPureBlackKey, false)

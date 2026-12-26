@@ -486,6 +486,7 @@ internal fun ThemeSeedColorSetting(
         remember {
             listOf(
                 Color(0xFF1DB954) to Res.string.theme_color_green,
+                Color(0xFF618DFF) to Res.string.theme_color_purple,
                 Color(0xFF6750A4) to Res.string.theme_color_purple,
                 Color(0xFF006A6A) to Res.string.theme_color_teal,
                 Color(0xFF386A20) to Res.string.theme_color_green,

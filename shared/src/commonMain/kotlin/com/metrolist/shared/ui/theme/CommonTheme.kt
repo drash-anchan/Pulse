@@ -99,9 +99,11 @@ fun MetrolistTheme(
     val darkPlayerColorScheme = playerDarkColorScheme ?: rememberDynamicColorScheme(seedColor, true, seedFromArtwork)
 
     val vegaLiquidGlass = Settings.shared.vegaLiquidGlass
+    val spotuiTheme = Settings.shared.spotuiTheme
     val colorScheme =
-        remember(baseColorScheme, pureBlack, darkTheme, vegaLiquidGlass) {
-            val withGlass = if (vegaLiquidGlass) baseColorScheme.withVegaLiquidGlass(darkTheme) else baseColorScheme
+        remember(baseColorScheme, pureBlack, darkTheme, vegaLiquidGlass, spotuiTheme) {
+            val withSpotui = if (spotuiTheme && darkTheme) baseColorScheme.withSpotuiDarkPalette() else baseColorScheme
+            val withGlass = if (vegaLiquidGlass) withSpotui.withVegaLiquidGlass(darkTheme) else withSpotui
             if (darkTheme && pureBlack) {
                 withGlass.pureBlack()
             } else {
