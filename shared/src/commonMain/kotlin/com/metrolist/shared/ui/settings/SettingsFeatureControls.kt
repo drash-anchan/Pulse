@@ -698,7 +698,7 @@ internal fun AppNameSetting(
                         }
                     },
                 ) {
-                    Icon(MetrolistIcons.Outlined.Check, contentDescription = null)
+                    Icon(MetrolistIcons.Filled.Check, contentDescription = null)
                 }
             },
         )
