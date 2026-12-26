@@ -45,6 +45,11 @@ jobs:
         shell: bash
         run: python3 scripts/rebrand.py --repo "$GITHUB_REPOSITORY"
 
+      - name: Build minimal FFmpeg natives
+        uses: ./.github/actions/desktop-ffmpeg
+        with:
+          platform: windows-x86_64
+
       - name: Prepare JDK and Gradle
         uses: ./.github/actions/prepare-ci-gradle
         with:
