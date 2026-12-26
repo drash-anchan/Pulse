@@ -40,6 +40,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -48,6 +50,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.ui.components.focusOutline
+import com.metrolist.shared.ui.theme.LocalVegaLiquidGlassEnabled
+import com.metrolist.shared.ui.theme.vegaLiquidGlass
 
 val LocalFloatingNavBar = compositionLocalOf { false }
 
@@ -106,6 +110,8 @@ private fun <T> FloatingNavigationBar(
 ) {
     val pillItems = items.filter { it.key != separateKey }
     val separateItem = items.firstOrNull { it.key == separateKey }
+    val glassEnabled = LocalVegaLiquidGlassEnabled.current
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
 
     Row(
         modifier =
@@ -117,11 +123,15 @@ private fun <T> FloatingNavigationBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Surface(
-            modifier = Modifier.wrapContentWidth().height(FloatingBarHeight),
+            modifier =
+                Modifier
+                    .wrapContentWidth()
+                    .height(FloatingBarHeight)
+                    .then(if (glassEnabled) Modifier.vegaLiquidGlass(CircleShape, isDark = isDark, elevated = true) else Modifier),
             shape = CircleShape,
-            color = MaterialTheme.colorScheme.surfaceContainer,
+            color = if (glassEnabled) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            shadowElevation = FloatingBarShadow,
+            shadowElevation = if (glassEnabled) 0.dp else FloatingBarShadow,
         ) {
             Row(
                 modifier = Modifier.wrapContentWidth().padding(horizontal = 8.dp),
@@ -142,7 +152,11 @@ private fun <T> FloatingNavigationBar(
         if (separateItem != null) {
             val selected = separateItem.key == selectedKey
             val container by animateColorAsState(
-                if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainer,
+                when {
+                    selected -> MaterialTheme.colorScheme.secondaryContainer
+                    glassEnabled -> Color.Transparent
+                    else -> MaterialTheme.colorScheme.surfaceContainer
+                },
                 label = "floatingSearchContainer",
             )
             val content by animateColorAsState(
@@ -151,11 +165,20 @@ private fun <T> FloatingNavigationBar(
             )
             Surface(
                 onClick = { onSelect(separateItem.key) },
-                modifier = Modifier.size(FloatingBarHeight).then(itemModifier(separateItem.key)),
+                modifier =
+                    Modifier
+                        .size(FloatingBarHeight)
+                        .then(
+                            if (glassEnabled && !selected) {
+                                Modifier.vegaLiquidGlass(CircleShape, isDark = isDark, elevated = true)
+                            } else {
+                                Modifier
+                            },
+                        ).then(itemModifier(separateItem.key)),
                 shape = CircleShape,
                 color = container,
                 contentColor = content,
-                shadowElevation = FloatingBarShadow,
+                shadowElevation = if (glassEnabled && !selected) 0.dp else FloatingBarShadow,
             ) {
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                     Icon(

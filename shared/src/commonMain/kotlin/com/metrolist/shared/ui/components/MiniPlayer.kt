@@ -99,8 +99,10 @@ import com.metrolist.shared.ui.components.images.AsyncImage
 import com.metrolist.shared.ui.design.expressive.components.ExpressiveMiniPlayer
 import com.metrolist.shared.ui.haptics.rememberMetrolistHaptics
 import com.metrolist.shared.ui.icons.MetrolistIcons
+import com.metrolist.shared.ui.theme.LocalVegaLiquidGlassEnabled
 import com.metrolist.shared.ui.theme.getGradientColors
 import com.metrolist.shared.ui.theme.rememberArtworkSeedColor
+import com.metrolist.shared.ui.theme.vegaLiquidGlassTokens
 import com.metrolist.shared.ui.utils.artworkBlur
 import com.metrolist.shared.ui.utils.supportsNativeBlur
 import kotlinx.coroutines.Job
@@ -180,7 +182,15 @@ fun MiniPlayer(
     val effectiveSeedColor = artworkSeedColor ?: baseSeedColor
     val gradientColors = remember(effectiveSeedColor) { getGradientColors(effectiveSeedColor) }
 
-    val backgroundColor = if (useSolidBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainer
+    val glassEnabled = LocalVegaLiquidGlassEnabled.current
+    val isDarkTheme = MaterialTheme.colorScheme.surface.let { (it.red * 0.299f + it.green * 0.587f + it.blue * 0.114f) < 0.5f }
+    val glassTokens = vegaLiquidGlassTokens(isDarkTheme)
+    val backgroundColor =
+        when {
+            glassEnabled -> glassTokens.surfaceElevated
+            useSolidBlack -> Color.Black
+            else -> MaterialTheme.colorScheme.surfaceContainer
+        }
     val contentColor = if (useSolidBlack || useBlur || useGradient) Color.White else MaterialTheme.colorScheme.onSurface
     val secondaryContentColor = if (useBlur) contentColor else contentColor.copy(alpha = 0.7f)
     val buttonBorderColor = contentColor.copy(alpha = 0.25f)
@@ -250,7 +260,7 @@ fun MiniPlayer(
         border =
             BorderStroke(
                 width = 1.dp,
-                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f),
+                color = if (glassEnabled) glassTokens.border else MaterialTheme.colorScheme.outline.copy(alpha = 0.25f),
             ),
     ) {
         Box(modifier = Modifier.fillMaxSize()) {

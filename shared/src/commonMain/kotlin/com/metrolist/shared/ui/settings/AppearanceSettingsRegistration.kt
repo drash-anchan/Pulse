@@ -99,11 +99,12 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
             ) { id ->
                 settings.themeMode = ThemeMode.valueOf(id)
             }
-            val appIconChoices = host.hostChoices[SettingsHostChoice.APP_ICON].orEmpty()
+            val hostAppIconChoices = host.hostChoices[SettingsHostChoice.APP_ICON].orEmpty()
+            val appIconChoices = hostAppIconChoices.ifEmpty { com.meld.branding.meldAppIconChoices() }
             if (appIconChoices.isNotEmpty()) {
                 val selectedIconLabel = appIconChoices.firstOrNull { it.id == settings.meldAppIcon.name }?.label
                 val onAppIconClick = host.onAppIconClick
-                if (onAppIconClick != null) {
+                if (onAppIconClick != null && hostAppIconChoices.isNotEmpty()) {
                     action(
                         id = "appIcon",
                         title = stringResource(Res.string.appearance_app_icon),
@@ -119,7 +120,13 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                         valueLabel = selectedIconLabel,
                         choices = appIconChoices,
                         selectedChoiceId = settings.meldAppIcon.name,
-                    ) { host.onHostChoiceSelected(SettingsHostChoice.APP_ICON, it) }
+                    ) { selected ->
+                        if (hostAppIconChoices.isNotEmpty()) {
+                            host.onHostChoiceSelected(SettingsHostChoice.APP_ICON, selected)
+                        } else {
+                            settings.appIcon = selected
+                        }
+                    }
                 }
             }
             custom(

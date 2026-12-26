@@ -663,7 +663,10 @@ internal fun AppNameSetting(
     onValueChanged: (String) -> Unit,
 ) {
     val nameState = remember { TextFieldState(currentValue) }
+    val latestCurrentValue by rememberUpdatedState(currentValue)
     val latestOnValueChanged by rememberUpdatedState(onValueChanged)
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
     LaunchedEffect(currentValue) {
         if (nameState.text.toString() != currentValue) {
             nameState.setTextAndPlaceCursorAtEnd(currentValue)
@@ -672,7 +675,7 @@ internal fun AppNameSetting(
     LaunchedEffect(nameState) {
         snapshotFlow { nameState.text.toString() }.collect { text ->
             val sanitized = text.take(30)
-            if (sanitized != currentValue) latestOnValueChanged(sanitized)
+            if (sanitized != latestCurrentValue) latestOnValueChanged(sanitized)
         }
     }
     Column(
@@ -686,6 +689,22 @@ internal fun AppNameSetting(
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text(placeholder) },
             lineLimits = androidx.compose.foundation.text.input.TextFieldLineLimits.SingleLine,
+            trailingIcon = {
+                IconButton(
+                    onClick = {
+                        latestOnValueChanged(nameState.text.toString().trim().take(30))
+                        focusManager.clearFocus()
+                        keyboardController?.hide()
+                    },
+                ) {
+                    Icon(MetrolistIcons.Outlined.Check, contentDescription = null)
+                }
+            },
+        )
+        Text(
+            text = "Active name: ${currentValue.ifBlank { placeholder }}",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.primary,
         )
     }
 }
