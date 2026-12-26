@@ -293,6 +293,7 @@ kotlin {
                 implementation(libs.okhttp)
                 implementation(libs.room.runtime)
                 implementation(libs.materialKolor)
+                implementation("dev.shayxo.liquidglass:liquidglass:2.0.0")
 
                 implementation(libs.compose.reorderable)
                 implementation(files(platformSqliteJdbc))

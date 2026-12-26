@@ -1660,7 +1660,7 @@ fun MobileApp(
                             MobileRoute.About -> {
                                 AboutScreen(
                                     logo = painterResource(Res.drawable.logo),
-                                    appName = stringResource(Res.string.app_name),
+                                    appName = Settings.shared.customAppName.ifBlank { stringResource(Res.string.app_name) },
                                     onNavigateBack = ::back,
                                     bottomInset = padding.calculateBottomPadding(),
                                     onDevtoolsUnlocked = {

@@ -22,6 +22,7 @@ import com.metrolist.shared.settings.FontOption
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.ui.theme.MetrolistTypography
 import com.metrolist.shared.ui.theme.currentAppLocaleList
+import com.wexpa.liquidglass.LiquidGlassTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.metrolist.shared.ui.theme.MetrolistTheme as SharedMetrolistTheme
@@ -85,6 +86,7 @@ fun MetrolistTheme(
     val isDark = Settings.shared.getCurrentThemeIsDark()
     val matugen = MatugenColors.palette
 
+    val vegaLiquidGlass = Settings.shared.vegaLiquidGlass
     SharedMetrolistTheme(
         seedColor = seedColor,
         darkTheme = isDark,
@@ -98,7 +100,16 @@ fun MetrolistTheme(
             shapes = MaterialTheme.shapes,
             typography = AppTypography(),
             motionScheme = MotionScheme.expressive(),
-            content = content,
-        )
+        ) {
+            if (vegaLiquidGlass) {
+                LiquidGlassTheme(
+                    dark = isDark,
+                    background = MaterialTheme.colorScheme.background,
+                    content = content,
+                )
+            } else {
+                content()
+            }
+        }
     }
 }

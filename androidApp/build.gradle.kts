@@ -487,6 +487,7 @@ dependencies {
     implementation(libs.datastore)
 
     implementation(libs.materialKolor)
+    implementation("dev.shayxo.liquidglass:liquidglass:2.0.0")
     implementation(libs.shimmer)
     implementation(libs.compose.reorderable)
 

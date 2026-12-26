@@ -122,6 +122,19 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                     ) { host.onHostChoiceSelected(SettingsHostChoice.APP_ICON, it) }
                 }
             }
+            custom(
+                id = "customAppName",
+                title = stringResource(Res.string.custom_app_name),
+                description = stringResource(Res.string.custom_app_name_description),
+            ) {
+                AppNameSetting(
+                    title = stringResource(Res.string.custom_app_name),
+                    description = stringResource(Res.string.custom_app_name_description),
+                    placeholder = stringResource(Res.string.custom_app_name_hint),
+                    currentValue = settings.customAppName,
+                    onValueChanged = { settings.customAppName = it },
+                )
+            }
             if (host.platform == SettingsPlatform.DESKTOP) {
                 switch(
                     id = "matugen",

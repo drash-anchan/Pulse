@@ -52,6 +52,7 @@ import com.metrolist.shared.ui.theme.shouldUseSystemDynamicColors
 import com.metrolist.shared.ui.theme.themeColorScheme
 import com.metrolist.shared.ui.theme.withSpotuiDarkPalette
 import com.metrolist.shared.ui.theme.withVegaLiquidGlass
+import com.wexpa.liquidglass.LiquidGlassTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -186,7 +187,16 @@ fun MetrolistTheme(
         ) {
             CompositionLocalProvider(LocalIsTv provides isTv) {
                 MetrolistHapticsProvider {
-                    FocusOutlineProvider(enabled = isTv, content = content)
+                    if (vegaLiquidGlass) {
+                        LiquidGlassTheme(
+                            dark = darkTheme,
+                            background = colorScheme.background,
+                        ) {
+                            FocusOutlineProvider(enabled = isTv, content = content)
+                        }
+                    } else {
+                        FocusOutlineProvider(enabled = isTv, content = content)
+                    }
                 }
             }
         }

@@ -653,3 +653,39 @@ fun SettingsMainSwitch(
         )
     }
 }
+
+@Composable
+internal fun AppNameSetting(
+    title: String,
+    description: String,
+    placeholder: String,
+    currentValue: String,
+    onValueChanged: (String) -> Unit,
+) {
+    val nameState = remember { TextFieldState(currentValue) }
+    val latestOnValueChanged by rememberUpdatedState(onValueChanged)
+    LaunchedEffect(currentValue) {
+        if (nameState.text.toString() != currentValue) {
+            nameState.setTextAndPlaceCursorAtEnd(currentValue)
+        }
+    }
+    LaunchedEffect(nameState) {
+        snapshotFlow { nameState.text.toString() }.collect { text ->
+            val sanitized = text.take(30)
+            if (sanitized != currentValue) latestOnValueChanged(sanitized)
+        }
+    }
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(title, style = MaterialTheme.typography.titleMedium)
+        Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        OutlinedTextField(
+            state = nameState,
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text(placeholder) },
+            lineLimits = androidx.compose.foundation.text.input.TextFieldLineLimits.SingleLine,
+        )
+    }
+}
