@@ -209,7 +209,12 @@ private fun OnboardingPageLayout(
                                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
                                 welcomeContent(Modifier.size(24.dp))
-                                Text(stringResource(Res.string.app_name), style = MaterialTheme.typography.titleMedium)
+                                Text(
+                                    com.metrolist.shared.settings.Settings.shared.customAppName.ifBlank {
+                                        stringResource(Res.string.app_name)
+                                    },
+                                    style = MaterialTheme.typography.titleMedium,
+                                )
                                 Spacer(Modifier.weight(1f))
                                 IconButton(onClick = { onPausedChange(!paused) }, shapes = IconButtonDefaults.shapes()) {
                                     Icon(

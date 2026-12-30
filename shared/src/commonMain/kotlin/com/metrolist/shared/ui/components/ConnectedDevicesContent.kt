@@ -163,7 +163,7 @@ fun ConnectedDevicesContent(
                     activePeer?.let { peer ->
                         ConnectedDeviceRow(
                             name = peer.name,
-                            subtitle = stringResource(Res.string.app_name),
+                            subtitle = Settings.shared.customAppName.ifBlank { stringResource(Res.string.app_name) },
                             icon = MetrolistIcons.Outlined.Devices,
                             index = count - 1,
                             count = count,
@@ -198,7 +198,7 @@ fun ConnectedDevicesContent(
                     availablePeers.forEachIndexed { index, peer ->
                         ConnectedDeviceRow(
                             peer.name,
-                            stringResource(Res.string.app_name),
+                            Settings.shared.customAppName.ifBlank { stringResource(Res.string.app_name) },
                             MetrolistIcons.Outlined.Devices,
                             index + availableCast.size,
                             count,

@@ -183,7 +183,7 @@ fun LyricsShareDialog(
     val measurer = rememberTextMeasurer(cacheSize = 0)
     val renderMutex = remember { Mutex() }
     val logo = painterResource(Res.drawable.logo)
-    val appName = stringResource(Res.string.app_name)
+    val appName = com.metrolist.shared.settings.Settings.shared.customAppName.ifBlank { stringResource(Res.string.app_name) }
     val direction = LocalLayoutDirection.current
     val storyBackgroundColor = MaterialTheme.colorScheme.surface
     val storyCardColor = MaterialTheme.colorScheme.surfaceContainerHigh

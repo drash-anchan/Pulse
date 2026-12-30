@@ -80,7 +80,7 @@ internal fun StatisticsShareDialog(
     val scope = rememberCoroutineScope()
     val measurer = rememberTextMeasurer(cacheSize = 0)
     val direction = LocalLayoutDirection.current
-    val appName = stringResource(Res.string.app_name)
+    val appName = com.metrolist.shared.settings.Settings.shared.customAppName.ifBlank { stringResource(Res.string.app_name) }
     val imageTitle = title ?: stringResource(Res.string.statistics)
     val logoShape = if (logo != null) MaterialShapes.Cookie9Sided.toPolygonShape() else null
     val sections =
