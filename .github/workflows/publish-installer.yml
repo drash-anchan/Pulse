@@ -1,0 +1,39 @@
+name: Publish Windows Installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Build Windows EXE workflow run ID'
+        required: true
+        default: '52976352489'
+      tag:
+        description: 'Release tag'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download installer artifact and upload to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          mkdir -p installer
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n pulse-windows-installer -D installer
+          ls -lh installer
+          EXE="$(find installer -maxdepth 2 -name '*.exe' | head -n 1)"
+          if [ -z "$EXE" ]; then
+            echo "No .exe found inside artifact" >&2
+            exit 1
+          fi
+          cp "$EXE" Pulse-Setup-Windows-x64.exe
+          gh release upload "$TAG" Pulse-Setup-Windows-x64.exe -R "$GITHUB_REPOSITORY" --clobber
+          echo "Uploaded Pulse-Setup-Windows-x64.exe to release $TAG"
