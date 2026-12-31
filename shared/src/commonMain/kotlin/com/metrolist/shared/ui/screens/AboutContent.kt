@@ -166,6 +166,12 @@ object AboutContributors {
                 avatarShape = AboutAvatarShape.COOKIE_9_SIDED,
             ),
             AboutContributor(
+                name = "Bhavish M Anchan",
+                role = AboutContributorRole.MULTIPLATFORM_DEVELOPMENT,
+                githubHandle = "imbhavii",
+                avatarShape = AboutAvatarShape.COOKIE_6_SIDED,
+            ),
+            AboutContributor(
                 name = "Nyx",
                 role = AboutContributorRole.ANDROID_LEAD,
                 githubHandle = "nyxiereal",
