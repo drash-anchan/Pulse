@@ -11,7 +11,7 @@ on:
     paths-ignore: ['**.md', 'docs/**', 'fastlane/**']
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: build-windows-exe-${{ github.ref }}
@@ -71,18 +71,30 @@ jobs:
             }
           }
 
-      - name: Build Windows installer (.exe) and portable bundle
+      - name: Build Windows MSI installer and portable bundle
         shell: bash
         run: |
-          ./gradlew :desktopApp:packageExe :desktopApp:createDistributable --no-daemon --max-workers="$(nproc)" \
+          ./gradlew :desktopApp:packageMsi :desktopApp:createDistributable --no-daemon --max-workers="$(nproc)" \
             "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC -Dfile.encoding=UTF-8"
 
-      - name: Upload Windows Installer (.exe)
+      - name: Upload Windows MSI Installer
         uses: actions/upload-artifact@v4
         with:
-          name: pulse-windows-installer
-          path: desktopApp/build/compose/binaries/main/exe/*.exe
+          name: pulse-windows-msi
+          path: desktopApp/build/compose/binaries/main/msi/*.msi
           if-no-files-found: error
+
+      - name: Publish MSI directly to v1.0.0 release
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          MSI="$(find desktopApp/build/compose/binaries/main/msi -maxdepth 1 -name '*.msi' | head -n 1)"
+          if [ -n "$MSI" ] && gh release view v1.0.0 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            cp "$MSI" Pulse-Setup-Windows-x64.msi
+            gh release upload v1.0.0 Pulse-Setup-Windows-x64.msi -R "$GITHUB_REPOSITORY" --clobber
+          fi
 
       - name: Upload Windows EXE
         uses: actions/upload-artifact@v4

@@ -809,7 +809,7 @@ compose.desktop {
 
         nativeDistributions {
             when (platform) {
-                "win" -> targetFormats(TargetFormat.Exe)
+                "win" -> targetFormats(TargetFormat.Msi, TargetFormat.Exe)
                 "mac" -> targetFormats(TargetFormat.Dmg)
                 else -> targetFormats(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.AppImage)
             }
