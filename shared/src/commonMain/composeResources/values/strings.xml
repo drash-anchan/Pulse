@@ -1006,10 +1006,10 @@
     <string name="ui_enhancements">UI enhancements</string>
     <!-- Translators: Supporting text for the UI enhancements switch in appearance settings. -->
     <string name="ui_enhancements_description">Rounder artwork, expressive artist shapes and playing indicators instead of play buttons</string>
-    <!-- Translators: Title of the appearance switch that toggles the Vega Liquid Glass theme palette and surfaces. -->
-    <string name="vega_liquid_glass">Vega Liquid Glass</string>
-    <!-- Translators: Supporting text for the Vega Liquid Glass switch in appearance settings. -->
-    <string name="vega_liquid_glass_description">Translucent iOS 26/27-inspired glass surfaces with specular rim highlights</string>
+    <!-- Translators: Title of the appearance switch that toggles the Liquid Glass theme palette and surfaces. -->
+    <string name="vega_liquid_glass">Liquid Glass Theme</string>
+    <!-- Translators: Supporting text for the Liquid Glass theme switch in appearance settings. -->
+    <string name="vega_liquid_glass_description">Translucent iOS 26/27-inspired liquid glass surfaces with specular rim highlights</string>
     <!-- Translators: Title of the appearance switch that toggles the Spotui obsidian/blue dark palette. -->
     <string name="spotui_theme">Spotui Obsidian</string>
     <!-- Translators: Supporting text for the Spotui Obsidian switch in appearance settings. -->
