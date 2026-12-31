@@ -56,11 +56,33 @@ jobs:
           cache-scope: build-windows-exe
           persist-configuration-cache: 'false'
 
-      - name: Build Windows portable EXE bundle
+      - name: Ensure WiX Toolset is installed
+        shell: pwsh
+        run: |
+          if (-not (Get-Command candle.exe -ErrorAction SilentlyContinue)) {
+            $wix = Get-ChildItem "C:\Program Files (x86)\WiX Toolset*\bin" -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($wix) {
+              "$($wix.FullName)" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+            } else {
+              choco install wixtoolset -y --no-progress
+              if ($LASTEXITCODE -ne 0) { throw "Failed to install WiX Toolset" }
+              $wix = Get-ChildItem "C:\Program Files (x86)\WiX Toolset*\bin" -ErrorAction SilentlyContinue | Select-Object -First 1
+              if ($wix) { "$($wix.FullName)" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append }
+            }
+          }
+
+      - name: Build Windows installer (.exe) and portable bundle
         shell: bash
         run: |
-          ./gradlew :desktopApp:createDistributable --no-daemon --max-workers="$(nproc)" \
+          ./gradlew :desktopApp:packageExe :desktopApp:createDistributable --no-daemon --max-workers="$(nproc)" \
             "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -XX:+UseParallelGC -Dfile.encoding=UTF-8"
+
+      - name: Upload Windows Installer (.exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: pulse-windows-installer
+          path: desktopApp/build/compose/binaries/main/exe/*.exe
+          if-no-files-found: error
 
       - name: Upload Windows EXE
         uses: actions/upload-artifact@v4

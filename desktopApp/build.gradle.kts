@@ -809,7 +809,7 @@ compose.desktop {
 
         nativeDistributions {
             when (platform) {
-                "win" -> Unit
+                "win" -> targetFormats(TargetFormat.Exe)
                 "mac" -> targetFormats(TargetFormat.Dmg)
                 else -> targetFormats(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.AppImage)
             }
@@ -863,6 +863,12 @@ compose.desktop {
 
             windows {
                 iconFile.set(project.file("src/desktopMain/resources/logo.ico"))
+                shortcut = true
+                menu = true
+                menuGroup = "Pulse"
+                dirChooser = true
+                perUserInstall = true
+                upgradeUuid = "c7d4b310-6a92-4f5a-9b83-2d5e8a1c4f90"
             }
             linux {
                 // Meld: "meld" is GNOME's diff tool in every distribution; a package of that name would replace it.
