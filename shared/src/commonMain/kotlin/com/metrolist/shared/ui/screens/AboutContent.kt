@@ -160,6 +160,12 @@ object AboutContributors {
     val leads: List<AboutContributor> =
         listOf(
             AboutContributor(
+                name = "drash",
+                role = AboutContributorRole.MULTIPLATFORM_DEVELOPMENT,
+                githubHandle = "drash-anchan",
+                avatarShape = AboutAvatarShape.COOKIE_9_SIDED,
+            ),
+            AboutContributor(
                 name = "Nyx",
                 role = AboutContributorRole.ANDROID_LEAD,
                 githubHandle = "nyxiereal",
@@ -256,7 +262,7 @@ data class AboutCommunityLink(
 val aboutCommunityLinks: List<AboutCommunityLink> =
     listOf(
         AboutCommunityLink(AboutCommunityLinkKind.DISCORD, "https://discord.gg/bmjByBU6c8"),
-        AboutCommunityLink(AboutCommunityLinkKind.REPOSITORY, "https://github.com/FrancescoGrazioso/Meld"),
+        AboutCommunityLink(AboutCommunityLinkKind.REPOSITORY, "https://github.com/drash-anchan/Pulse"),
     )
 
 val aboutLicenseLink: AboutCommunityLink =

@@ -2,7 +2,7 @@
 """Rebrand this Meld fork.
 
 Usage:
-  python3 scripts/rebrand.py --name Drift --package com.drash.drift [--repo yourname/Drift]
+  python3 scripts/rebrand.py --name Pulse --package com.drash.pulse [--repo yourname/Pulse]
 
 What it changes:
   * Android applicationId and launcher label
@@ -51,9 +51,9 @@ def sub_file(path, pairs, regex=False):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--name", help="App name shown to users, e.g. Drift")
-    ap.add_argument("--package", help="Android application ID, e.g. com.drash.drift")
-    ap.add_argument("--repo", help="Your GitHub fork as owner/repo, e.g. drash/Drift")
+    ap.add_argument("--name", help="App name shown to users, e.g. Pulse")
+    ap.add_argument("--package", help="Android application ID, e.g. com.drash.pulse")
+    ap.add_argument("--repo", help="Your GitHub fork as owner/repo, e.g. drash-anchan/Pulse")
     a = ap.parse_args()
 
     cur = load_state()
